@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing Detector | CyberSafe</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 10% 10%, rgba(34,211,238,0.10), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(168,85,247,0.12), transparent 30%),
+                #080f1e;
+            color: #e2e8f0;
+        }
+
+        .phishing-container {
+            position: relative;
+            max-width: 900px;
+            margin: 55px auto;
+            padding: 40px;
+            border-radius: 24px;
+            background: linear-gradient(
+                145deg,
+                rgba(30,41,59,0.88),
+                rgba(15,23,42,0.95)
+            );
+            border: 1px solid rgba(34,211,238,0.20);
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.35),
+                0 0 30px rgba(34,211,238,0.06);
+            overflow: hidden;
+        }
+
+        .phishing-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                #06b6d4,
+                #8b5cf6,
+                #06b6d4
+            );
+        }
+
+        .scanner-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            border-radius: 24px;
+            background: linear-gradient(
+                135deg,
+                rgba(6,182,212,0.20),
+                rgba(139,92,246,0.20)
+            );
+            border: 1px solid rgba(34,211,238,0.35);
+            box-shadow: 0 0 25px rgba(34,211,238,0.12);
+        }
+
+        .phishing-container h1 {
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 34px;
+            color: #67e8f9;
+            letter-spacing: 0.5px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #94a3b8;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .scanner-status {
+            width: fit-content;
+            margin: 0 auto 30px;
+            padding: 9px 18px;
+            border-radius: 30px;
+            background: rgba(34,197,94,0.08);
+            border: 1px solid rgba(34,197,94,0.25);
+            color: #86efac;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .scanner-status span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .input-panel {
+            padding: 25px;
+            border-radius: 18px;
+            background: rgba(15,23,42,0.75);
+            border: 1px solid rgba(148,163,184,0.15);
+        }
+
+        .message-label {
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #e2e8f0;
+        }
+
+        .message-input {
+            width: 100%;
+            min-height: 210px;
+            padding: 20px;
+            border-radius: 13px;
+            border: 1px solid #334155;
+            background: #080f1e;
+            color: #f1f5f9;
+            font-size: 15px;
+            line-height: 1.7;
+            resize: vertical;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .message-input::placeholder {
+            color: #64748b;
+        }
+
+        .message-input:focus {
+            border-color: #22d3ee;
+            box-shadow:
+                0 0 0 3px rgba(34,211,238,0.10),
+                0 0 20px rgba(34,211,238,0.08);
+        }
+
+        .input-hint {
+            margin: 12px 0 20px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #0891b2, #7c3aed);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(34,211,238,0.20);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 28px;
+            border-radius: 17px;
+            background: rgba(15,23,42,0.90);
+            border: 1px solid rgba(148,163,184,0.15);
+            animation: resultAppear 0.5s ease;
+        }
+
+        @keyframes resultAppear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-low {
+            border-left: 5px solid #22c55e;
+            background: rgba(34,197,94,0.06);
+        }
+
+        .result-medium {
+            border-left: 5px solid #eab308;
+            background: rgba(234,179,8,0.06);
+        }
+
+        .result-high,
+        .result-invalid {
+            border-left: 5px solid #ef4444;
+            background: rgba(239,68,68,0.06);
+        }
+
+        .result-box h2 {
+            margin-bottom: 20px;
+            color: #67e8f9;
+            font-size: 23px;
+        }
+
+        /* Risk Score Section */
+
+        .score-panel {
+            margin: 25px 0;
+            padding: 23px;
+            border-radius: 15px;
+            background: rgba(8,15,30,0.85);
+            border: 1px solid rgba(148,163,184,0.16);
+        }
+
+        .score-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .score-heading h3 {
+            margin: 0;
+            color: #c4b5fd;
+            font-size: 17px;
+        }
+
+        .score-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #67e8f9;
+        }
+
+        .score-number small {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 13px;
+            border-radius: 20px;
+            background: #1e293b;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+
+        .progress-low {
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+        }
+
+        .progress-medium {
+            background: linear-gradient(90deg, #ca8a04, #facc15);
+        }
+
+        .progress-high {
+            background: linear-gradient(90deg, #dc2626, #f87171);
+        }
+
+        .score-description {
+            margin-top: 15px;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .risk-status {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-low {
+            color: #86efac;
+            background: rgba(34,197,94,0.12);
+        }
+
+        .status-medium {
+            color: #fde047;
+            background: rgba(234,179,8,0.12);
+        }
+
+        .status-high {
+            color: #fca5a5;
+            background: rgba(239,68,68,0.12);
+        }
+
+        .result-box h3 {
+            margin: 20px 0 12px;
+            color: #c4b5fd;
+        }
+
+        .result-box ul {
+            padding-left: 22px;
+        }
+
+        .result-box li {
+            margin: 13px 0;
+            padding: 12px;
+            border-radius: 9px;
+            background: rgba(255,255,255,0.04);
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        .result-box p {
+            line-height: 1.7;
+        }
+
+        .warning-note {
+            margin-top: 22px;
+            padding: 19px;
+            border-radius: 12px;
+            background: rgba(234,179,8,0.08);
+            border: 1px solid rgba(234,179,8,0.20);
+            color: #facc15;
+        }
+
+        .warning-note p {
+            margin-top: 9px;
+            color: #cbd5e1;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-align: center;
+            margin-top: 28px;
+            color: #67e8f9;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #c084fc;
+            transform: translateX(-3px);
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            .phishing-container {
+                margin: 25px 12px;
+                padding: 23px 17px;
+            }
+
+            .phishing-container h1 {
+                font-size: 26px;
+            }
+
+            .scanner-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 34px;
+            }
+
+            .input-panel {
+                padding: 16px;
+            }
+
+            .result-box {
+                padding: 19px;
+            }
+
+            .score-panel {
+                padding: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="phishing-container">
+
+        <div class="scanner-icon">
+            📧
+        </div>
+
+        <h1>Phishing Detector</h1>
+
+        <p class="intro">
+            Intelligent message analysis to identify suspicious
+            emails, scam messages and potential phishing indicators.
+        </p>
+
+        <div class="scanner-status">
+            <span></span>
+            SECURITY ANALYSIS TOOL
+        </div>
+
+        <!-- Message Form -->
+
+        <div class="input-panel">
+
+            <form method="POST" action="{{ url_for('phishing_detector') }}">
+
+                <label class="message-label">
+                    📩 Paste Your Email or Message
+                </label>
+
+                <textarea
+                    name="message"
+                    class="message-input"
+                    placeholder="Paste your suspicious email, SMS or WhatsApp message here..."
+                    maxlength="5000"
+                    required
+                >{{ message }}</textarea>
+
+                <p class="input-hint">
+                    Supported input: Email text, SMS and WhatsApp messages.
+                    Maximum length: 5000 characters.
+                </p>
+
+                <button type="submit" class="analyze-btn">
+                    🔍 Analyze Message
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Analysis Result -->
+
+        {% if result %}
+
+        <div class="result-box result-{{ result.level }}">
+
+            <h2>
+                🛡️ Analysis Result: {{ result.risk }}
+            </h2>
+
+            <!-- Risk Score -->
+
+            {% if result.level != 'invalid' %}
+
+            <div class="score-panel">
+
+                <div class="score-heading">
+
+                    <h3>📊 Risk Score</h3>
+
+                    <div class="score-number">
+                        {{ result.score }}<small>/100</small>
+                    </div>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div
+                        class="progress-fill progress-{{ result.level }}"
+                        data-score="{{ result.score }}"
+                    ></div>
+
+                </div>
+
+                <div class="risk-status status-{{ result.level }}">
+                    {{ result.risk }}
+                </div>
+
+                <p class="score-description">
+
+                    {% if result.score >= 70 %}
+                        High risk indicators detected. Be very careful with this message.
+                    {% elif result.score >= 30 %}
+                        Some suspicious indicators were detected. Verify the message carefully.
+                    {% else %}
+                        No obvious warning signs were detected by the basic checks.
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <div class="warning-note">
+                <strong>⚠️ Input Error</strong>
+                <p>Please enter a valid message within the allowed length.</p>
+            </div>
+
+            {% endif %}
+
+            <!-- Detection Reasons -->
+
+            {% if result.reasons %}
+
+                <h3>⚠️ Detected Indicators</h3>
+
+                <ul>
+
+                    {% for reason in result.reasons %}
+
+                        <li>⚠️ {{ reason }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% elif result.level != 'invalid' %}
+
+                <p>
+                    ✅ No obvious phishing indicators were detected
+                    by these basic checks.
+                </p>
+
+            {% endif %}
+
+            <!-- Security Advice -->
+
+            <div class="warning-note">
+
+                <strong>🔐 Security Advice</strong>
+
+                <p>
+                    Never share your password, OTP, PIN or banking
+                    information through suspicious messages.
+                    Avoid opening untrusted links.
+                </p>
+
+            </div>
+
+            <p class="score-description">
+                Note: This is a basic rule-based educational detector.
+                Its score is an indicator score, not a confirmed probability
+                of phishing or proof that a message is safe.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Home
+        </a>
+
+        <div class="footer-note">
+            Personal Cybersecurity Awareness Assistant
+            <br>
+            Think Safe. Stay Secure.
+        </div>
+
+    </div>
+
+    <!-- Progress Bar Animation -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const progressBar = document.querySelector(".progress-fill");
+
+            if (progressBar) {
+
+                const score = Math.max(
+                    0,
+                    Math.min(100, Number(progressBar.dataset.score) || 0)
+                );
+
+                requestAnimationFrame(function () {
+                    progressBar.style.width = score + "%";
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Common Cyber Threats</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <h1>Personal Cybersecurity Awareness Assistant</h1>
+        <p>Your Personal Guide to Online Safety</p>
+    </header>
+
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('learn') }}">Learn</a>
+        <a href="{{ url_for('threats') }}">Threats</a>
+        <a href="{{ url_for('tips') }}">Security Tips</a>
+        <a href="{{ url_for('quiz') }}">Cyber Quiz</a>
+    </nav>
+
+
+    <!-- Threats Section -->
+
+    <section class="content-section">
+
+        <h2>⚠️ Common Cyber Threats</h2>
+
+        <p class="section-intro">
+            Understand common cyber attacks and learn how
+            to identify and prevent them.
+        </p>
+
+
+        <!-- Threat 1 -->
+
+        <div class="info-card">
+
+            <h3>🦠 1. Malware</h3>
+
+            <p>
+                Malware is malicious software designed to damage
+                devices, steal information or gain unauthorized access.
+            </p>
+
+            <h4>Examples:</h4>
+
+            <ul>
+                <li>Viruses</li>
+                <li>Worms</li>
+                <li>Trojans</li>
+                <li>Spyware</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Use trusted antivirus software.</li>
+                <li>Avoid downloading files from unknown websites.</li>
+                <li>Keep your operating system updated.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Threat 2 -->
+
+        <div class="info-card">
+
+            <h3>🔒 2. Ransomware</h3>
+
+            <p>
+                Ransomware is a type of malware that locks or
+                encrypts files and demands payment to restore access.
+            </p>
+
+            <h4>Warning Signs:</h4>
+
+            <ul>
+                <li>Unexpected file access problems.</li>
+                <li>Suspicious messages demanding payment.</li>
+                <li>Unusual changes to files.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Maintain regular backups.</li>
+                <li>Avoid suspicious email attachments.</li>
+                <li>Keep security software updated.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Threat 3 -->
+
+        <div class="info-card">
+
+            <h3>🎭 3. Trojan Horse</h3>
+
+            <p>
+                A Trojan Horse is malicious software that appears
+                to be a legitimate application or file but performs
+                harmful activities.
+            </p>
+
+            <h4>Warning Signs:</h4>
+
+            <ul>
+                <li>Unknown applications appearing on devices.</li>
+                <li>Unexpected system behavior.</li>
+                <li>Unusual network or application activity.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Download software only from trusted sources.</li>
+                <li>Check files before opening them.</li>
+                <li>Avoid pirated applications.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Threat 4 -->
+
+        <div class="info-card">
+
+            <h3>👁️ 4. Spyware</h3>
+
+            <p>
+                Spyware is malicious software that secretly
+                collects information about a user's activities
+                without proper permission.
+            </p>
+
+            <h4>Warning Signs:</h4>
+
+            <ul>
+                <li>Unexpected application behavior.</li>
+                <li>Unusual data usage.</li>
+                <li>Unknown applications or permissions.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Review application permissions.</li>
+                <li>Install applications from trusted stores.</li>
+                <li>Use reliable security software.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Threat 5 -->
+
+        <div class="info-card">
+
+            <h3>🌐 5. DDoS Attack</h3>
+
+            <p>
+                A Distributed Denial of Service (DDoS) attack
+                attempts to make a website or online service
+                unavailable by overwhelming it with traffic
+                from multiple sources.
+            </p>
+
+            <h4>Warning Signs:</h4>
+
+            <ul>
+                <li>Website becomes unusually slow.</li>
+                <li>Services become temporarily unavailable.</li>
+                <li>Unusual increases in network traffic.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Use DDoS protection services.</li>
+                <li>Monitor network traffic.</li>
+                <li>Use firewalls and traffic filtering.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Threat 6 -->
+
+        <div class="info-card">
+
+            <h3>🔗 6. Man-in-the-Middle (MITM) Attack</h3>
+
+            <p>
+                A Man-in-the-Middle attack occurs when an attacker
+                secretly intercepts communication between two parties.
+            </p>
+
+            <h4>Warning Signs:</h4>
+
+            <ul>
+                <li>Unexpected security certificate warnings.</li>
+                <li>Suspicious public Wi-Fi networks.</li>
+                <li>Unexpected redirects to unknown websites.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Use secure HTTPS websites.</li>
+                <li>Avoid sensitive transactions on unsecured public Wi-Fi.</li>
+                <li>Use trusted networks and keep devices updated.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>Personal Cybersecurity Awareness Assistant</p>
+
+        <p>Stay Alert. Stay Secure. Stay Protected.</p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Cybersecurity Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <div class="brand-mark">🛡️</div>
+
+        <h1>
+            Personal Cybersecurity
+            <span>Awareness Assistant</span>
+        </h1>
+
+        <p>Your Personal Guide to Online Safety</p>
+
+    </header>
+
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="active">Home</a>
+        <a href="{{ url_for('learn') }}">Learn</a>
+        <a href="{{ url_for('threats') }}">Threats</a>
+        <a href="{{ url_for('tips') }}">Security Tips</a>
+        <a href="{{ url_for('quiz') }}">Cyber Quiz</a>
+        <a href="{{ url_for('url_checker') }}">URL Checker</a>
+        <a href="{{ url_for('phishing_detector') }}">Phishing Detector</a>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="container home-section" id="home">
+
+            <div class="section-label">
+                YOUR DIGITAL SAFETY STARTS HERE
+            </div>
+
+            <h2>
+                Welcome to the
+                <span>Cybersecurity World</span>
+            </h2>
+
+            <p class="home-intro">
+                Learn about online threats and discover how to
+                protect yourself in the digital world.
+            </p>
+
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard">
+
+
+                <!-- Learn Card -->
+                <a href="{{ url_for('learn') }}" class="card card-learn">
+
+                    <span class="card-icon">📚</span>
+
+                    <span class="card-copy">
+                        <span class="card-title">Learn Cybersecurity</span>
+
+                        <span class="card-description">
+                            Understand cybersecurity concepts,
+                            modern threats and online safety.
+                        </span>
+                    </span>
+
+                    <span class="card-arrow">→</span>
+
+                </a>
+
+
+                <!-- Threats Card -->
+                <a href="{{ url_for('threats') }}" class="card card-threats">
+
+                    <span class="card-icon">⚠️</span>
+
+                    <span class="card-copy">
+                        <span class="card-title">Cyber Threats</span>
+
+                        <span class="card-description">
+                            Explore different cyber attacks,
+                            how they happen and how to prevent them.
+                        </span>
+                    </span>
+
+                    <span class="card-arrow">→</span>
+
+                </a>
+
+
+                <!-- Security Tips Card -->
+                <a href="{{ url_for('tips') }}" class="card card-tips">
+
+                    <span class="card-icon">🛡️</span>
+
+                    <span class="card-copy">
+                        <span class="card-title">Security Tips</span>
+
+                        <span class="card-description">
+                            Discover practical ways to protect
+                            your accounts and personal information.
+                        </span>
+                    </span>
+
+                    <span class="card-arrow">→</span>
+
+                </a>
+
+
+                <!-- Quiz Card -->
+                <a href="{{ url_for('quiz') }}" class="card card-quiz">
+
+                    <span class="card-icon">🧠</span>
+
+                    <span class="card-copy">
+                        <span class="card-title">Cybersecurity Quiz</span>
+
+                        <span class="card-description">
+                            Test your cybersecurity knowledge
+                            with an interactive quiz.
+                        </span>
+                    </span>
+
+                    <span class="card-arrow">→</span>
+
+                </a>
+
+
+                <!-- URL Checker Card -->
+                <a href="{{ url_for('url_checker') }}" class="card card-url">
+
+                    <span class="card-icon">🔍</span>
+
+                    <span class="card-copy">
+                        <span class="card-title">URL Checker</span>
+
+                        <span class="card-description">
+                            Check website links for suspicious
+                            indicators and potential security risks.
+                        </span>
+                    </span>
+
+                    <span class="card-arrow">→</span>
+
+                </a>
+
+
+                <!-- Phishing Detector Card -->
+                <a href="{{ url_for('phishing_detector') }}" class="card card-phishing">
+
+                    <span class="card-icon">📧</span>
+
+                    <span class="card-copy">
+                        <span class="card-title">Phishing Detector</span>
+
+                        <span class="card-description">
+                            Analyze suspicious emails and messages
+                            to identify possible phishing indicators.
+                        </span>
+                    </span>
+
+                    <span class="card-arrow">→</span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <div class="footer-brand-name">
+                    🛡️ Cyber<span>Safe</span>
+                </div>
+
+                <p>Think Safe. Stay Secure.</p>
+
+            </div>
+
+
+            <div class="footer-points">
+
+                <div class="footer-point">🔔 Stay Alert</div>
+                <div class="footer-point">🔒 Stay Secure</div>
+                <div class="footer-point">🌐 Stay Protected</div>
+
+            </div>
+
+
+            <div class="footer-message">
+
+                <h3>
+                    Personal Cybersecurity Awareness Assistant
+                </h3>
+
+                <p>
+                    Stay Safe Online
+                    <span>•</span>
+                    Learn Today
+                    <span>•</span>
+                    Be Secure Tomorrow
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Personal Cybersecurity Awareness Assistant.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
