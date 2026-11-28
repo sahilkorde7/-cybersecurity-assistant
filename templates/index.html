@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn cybersecurity, understand online threats and use practical tools to improve your digital safety.">
+<title>CyberSafe Academy | Personal Cybersecurity Awareness Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body>
+<nav class="top-nav">
+  <a class="nav-brand" href="{{ url_for('home') }}"><span class="brand-shield">◆</span> CYBERSAFE <small>ACADEMY</small></a>
+  <div class="nav-links">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('learn') }}">Learn</a>
+    <a href="{{ url_for('threats') }}">Threats</a>
+    <a href="{{ url_for('quiz') }}">Cyber Quiz</a>
+    <a href="{{ url_for('url_checker') }}">URL Checker</a>
+    <a href="{{ url_for('phishing_detector') }}">Phishing Detector</a>
+    <a href="{{ url_for('password_checker') }}">Password Checker</a>
+  </div>
+</nav>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow">PERSONAL CYBERSECURITY AWARENESS ASSISTANT</div>
+  <h1>Your Digital Life.<br><span>Your Security.</span></h1>
+  <p class="hero-copy">Explore the world of cybersecurity, understand common online threats and use simple interactive tools to make safer decisions every day. Your journey to smarter digital safety starts here.</p>
+  <div class="hero-actions">
+   <a class="btn-primary" href="{{ url_for('learn') }}">Explore Cybersecurity&nbsp; →</a>
+   <a class="btn-secondary" href="{{ url_for('url_checker') }}">Try Security Tools</a>
+  </div>
+ </div>
+ <div class="hero-visual"><div class="shield-art"><div class="shield-inner">🛡️</div></div></div>
+</section>
+<section class="section-wrap">
+ <div class="section-heading"><div class="eyebrow">YOUR SECURITY TOOLKIT</div><h2>Awareness is your first line of defence.</h2><p>Learn, identify and check — all in one place.</p></div>
+ <div class="feature-grid">
+  <a class="feature-card" href="{{ url_for('learn') }}"><span class="arrow">↗</span><div class="feature-icon">📘</div><h3>Learn Cybersecurity</h3><p>Understand core concepts and build a strong foundation in digital safety.</p></a>
+  <a class="feature-card" href="{{ url_for('threats') }}"><span class="arrow">↗</span><div class="feature-icon">⚠️</div><h3>Common Cyber Threats</h3><p>Explore phishing, malware, social engineering and other online risks.</p></a>
+  <a class="feature-card" href="{{ url_for('quiz') }}"><span class="arrow">↗</span><div class="feature-icon">🧠</div><h3>Cybersecurity Quiz</h3><p>Test your knowledge with an interactive cybersecurity challenge.</p></a>
+  <a class="feature-card" href="{{ url_for('url_checker') }}"><span class="arrow">↗</span><div class="feature-icon">🔎</div><h3>URL Safety Checker</h3><p>Review a website address for common suspicious indicators.</p></a>
+  <a class="feature-card" href="{{ url_for('phishing_detector') }}"><span class="arrow">↗</span><div class="feature-icon">📨</div><h3>Phishing Detector</h3><p>Analyze message text for warning signs often seen in phishing attempts.</p></a>
+  <a class="feature-card" href="{{ url_for('password_checker') }}"><span class="arrow">↗</span><div class="feature-icon">🔐</div><h3>Password Strength Checker</h3><p>Review basic password-strength characteristics locally in your browser.</p></a>
+ </div>
+</section>
+<section class="section-wrap"><div class="trust-strip"><span>Simple learning resources</span><span>Interactive awareness tools</span><span>Designed for safer browsing</span><span>Beginner-friendly experience</span></div></section>
+</main>
+<footer><p><strong>🛡️ CYBERSAFE ACADEMY</strong></p><p>Personal Cybersecurity Awareness Assistant · Think Safe. Stay Secure.</p><p>© 2026 CyberSafe Academy</p></footer>
+</body></html>

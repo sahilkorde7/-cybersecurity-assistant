@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learn Cybersecurity</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <h1>Personal Cybersecurity Awareness Assistant</h1>
+        <p>Your Personal Guide to Online Safety</p>
+    </header>
+
+
+    <!-- Navigation -->
+
+    <nav class="top-nav">
+  <a class="nav-brand" href="{{ url_for('home') }}"><span class="brand-shield">◆</span> CYBERSAFE <small>ACADEMY</small></a>
+  <div class="nav-links">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('learn') }}">Learn</a>
+    <a href="{{ url_for('threats') }}">Threats</a>
+    <a href="{{ url_for('quiz') }}">Cyber Quiz</a>
+    <a href="{{ url_for('url_checker') }}">URL Checker</a>
+    <a href="{{ url_for('phishing_detector') }}">Phishing Detector</a>
+    <a href="{{ url_for('password_checker') }}">Password Checker</a>
+  </div>
+</nav>
+
+
+    <!-- Learn Cybersecurity Section -->
+
+    <section class="content-section">
+
+        <h2>📚 Advanced Cybersecurity Awareness</h2>
+
+        <p class="section-intro">
+            Stay informed, identify digital threats and learn
+            how to protect yourself online.
+        </p>
+
+
+        <!-- Topic 1 -->
+
+        <div class="info-card">
+
+            <h3>🤖 1. AI Voice Cloning & Deepfake Scams</h3>
+
+            <p>
+                Cybercriminals can use Artificial Intelligence
+                to create fake voices, images and videos that
+                look or sound like real people.
+            </p>
+
+            <h4>Common Warning Signs:</h4>
+
+            <ul>
+                <li>Unexpected emergency calls from known people.</li>
+                <li>Requests for urgent money transfers.</li>
+                <li>Unusual voice messages asking for confidential information.</li>
+                <li>Suspicious video calls or manipulated media.</li>
+            </ul>
+
+            <h4>How to Stay Safe:</h4>
+
+            <ul>
+                <li>Verify unusual requests through another trusted communication channel.</li>
+                <li>Never share OTPs, passwords or banking details.</li>
+                <li>Do not trust a voice or video message without verification.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Topic 2 -->
+
+        <div class="info-card">
+
+            <h3>📱 2. WhatsApp Account Takeover Awareness</h3>
+
+            <p>
+                Account takeover happens when an unauthorized
+                person gains access to someone's WhatsApp account.
+                Attackers may misuse verification codes or linked devices.
+            </p>
+
+            <h4>Warning Signs:</h4>
+
+            <ul>
+                <li>Unexpected WhatsApp verification codes.</li>
+                <li>Unknown linked devices in account settings.</li>
+                <li>Messages sent from your account without your knowledge.</li>
+                <li>Unexpected account logout notifications.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Never share your WhatsApp verification code.</li>
+                <li>Enable Two-Step Verification.</li>
+                <li>Regularly check Linked Devices.</li>
+                <li>Keep WhatsApp updated.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Topic 3 -->
+
+        <div class="info-card">
+
+            <h3>🔳 3. QR Code Scams (Quishing)</h3>
+
+            <p>
+                Quishing is a type of phishing attack that uses
+                malicious QR codes to redirect users to fake
+                websites or suspicious payment pages.
+            </p>
+
+            <h4>Warning Signs:</h4>
+
+            <ul>
+                <li>QR codes placed over original payment codes.</li>
+                <li>Unexpected QR codes received through messages.</li>
+                <li>Websites asking for sensitive information.</li>
+                <li>Unknown payment or login pages.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Check the website address before opening it.</li>
+                <li>Verify payment details before making a transaction.</li>
+                <li>Avoid scanning QR codes from unknown sources.</li>
+                <li>Never enter banking credentials on suspicious websites.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Topic 4 -->
+
+        <div class="info-card">
+
+            <h3>🎣 4. Advanced Phishing Awareness</h3>
+
+            <p>
+                Phishing is a cyber attack in which criminals
+                use fake emails, websites or messages to trick
+                people into sharing sensitive information.
+            </p>
+
+            <h4>Common Types:</h4>
+
+            <ul>
+                <li>Email Phishing – Fake emails pretending to be from trusted organizations.</li>
+                <li>Spear Phishing – Targeted messages designed for a specific person.</li>
+                <li>Smishing – Phishing through SMS messages.</li>
+                <li>Vishing – Fraudulent voice calls.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Check the sender's email address carefully.</li>
+                <li>Do not click suspicious links or attachments.</li>
+                <li>Verify urgent requests directly with the organization.</li>
+                <li>Use Multi-Factor Authentication (MFA).</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Topic 5 -->
+
+        <div class="info-card">
+
+            <h3>📲 5. Mobile Application Security</h3>
+
+            <p>
+                Mobile application security focuses on protecting
+                smartphones, installed applications and personal
+                information from unauthorized access.
+            </p>
+
+            <h4>Common Risks:</h4>
+
+            <ul>
+                <li>Fake applications pretending to be genuine.</li>
+                <li>Applications requesting unnecessary permissions.</li>
+                <li>Outdated applications with security vulnerabilities.</li>
+                <li>Malicious applications collecting personal data.</li>
+            </ul>
+
+            <h4>Prevention:</h4>
+
+            <ul>
+                <li>Install applications from trusted app stores.</li>
+                <li>Review application permissions.</li>
+                <li>Keep your operating system and apps updated.</li>
+                <li>Remove applications that you no longer use.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- Topic 6 -->
+
+        <div class="info-card">
+
+            <h3>🔐 6. Modern Password Security</h3>
+
+            <p>
+                Password security protects online accounts from
+                unauthorized access. Weak or reused passwords
+                can put multiple accounts at risk.
+            </p>
+
+            <h4>Common Password Risks:</h4>
+
+            <ul>
+                <li>Using the same password on multiple websites.</li>
+                <li>Using easily guessed passwords.</li>
+                <li>Sharing passwords with other people.</li>
+                <li>Saving passwords in unsecured locations.</li>
+            </ul>
+
+            <h4>Best Practices:</h4>
+
+            <ul>
+                <li>Use long and unique passwords for every account.</li>
+                <li>Use a trusted password manager.</li>
+                <li>Enable Multi-Factor Authentication (MFA).</li>
+                <li>Never share your passwords or OTPs.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>Personal Cybersecurity Awareness Assistant</p>
+
+        <p>Stay Alert. Stay Secure. Stay Protected.</p>
+
+    </footer>
+
+</body>
+</html>
